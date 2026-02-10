@@ -1,0 +1,365 @@
+# --------------------------------------------------
+# Student ID: [TU_MATRICULA]
+# Name: [TU_NOMBRE_COMPLETO]
+# Assignment: String Manipulation Tasks
+# --------------------------------------------------
+
+import string
+
+def main():
+    """
+    Main function to execute all problem demonstrations.
+    Each section calls the specific problem function with the requested
+    Test Cases (Normal, Edge, Error).
+    """
+    print("--- START OF ASSIGNMENT ---\n")
+
+    # --------------------------------------------------
+    # Problem 1: Full name formatter
+    # Description: Normalizes a full name, converts it to Title Case, 
+    # and generates initials. Validates that at least two names exist.
+    #
+    # Inputs:
+    # - full_name (string)
+    #
+    # Outputs:
+    # - Formatted name (Title Case)
+    # - Initials (X.X.)
+    #
+    # Validation:
+    # - Must not be empty.
+    # - Must contain at least two words.
+    #
+    # Test cases:
+    # 1) Normal: "juan carlos tovar" -> Juan Carlos Tovar, J.C.T.
+    # 2) Edge case: "  ANNA    marie   " -> Anna Marie, A.M.
+    # 3) Error: "Juan" -> Error
+    # --------------------------------------------------
+    print("--- Problem 1: Full name formatter ---")
+    
+    def format_full_name(full_name):
+        # Validation: Check for empty string
+        if not full_name or not full_name.strip():
+            print("Error: invalid input (empty)")
+            return
+
+        clean_name = full_name.strip()
+        parts = clean_name.split()
+
+        # Validation: Check for at least two words
+        if len(parts) < 2:
+            print(f"Error: input '{clean_name}' is too short (needs Name and Surname)")
+            return
+
+        # Processing
+        formatted_name = clean_name.title()
+        # Create initials: take first char of each part, upper case, join with '.' and add final '.'
+        initials = ".".join([p[0].upper() for p in parts]) + "."
+
+        print(f"Input: '{full_name}'")
+        print(f"Formatted name: {formatted_name}")
+        print(f"Initials: {initials}")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    format_full_name("alejandro lugo montes")      # Normal
+    format_full_name("  JUANN    mario   ")     # Edge (extra spaces, mixed case)
+    format_full_name("Luca")                   # Error (only one name)
+
+
+    # --------------------------------------------------
+    # Problem 2: Simple email validator
+    # Description: Validates basic email structure (one '@', '.' after '@', no spaces)
+    # and extracts the domain.
+    #
+    # Inputs:
+    # - email_text (string)
+    #
+    # Outputs:
+    # - Valid email: True/False
+    # - Domain: <domain> (if valid)
+    #
+    # Validation:
+    # - Not empty.
+    # - Exactly one '@'.
+    # - No spaces.
+    # - Period exists after '@'.
+    #
+    # Test cases:
+    # 1) Normal: "user@example.com" -> True, example.com
+    # 2) Edge case: "ADMIN@Sub.Domain.Co" -> True, Sub.Domain.Co
+    # 3) Error: "user @ bad.com" -> False (spaces)
+    # --------------------------------------------------
+    print("\n--- Problem 2: Simple email validator ---")
+
+    def validate_email(email_text):
+        clean_email = email_text.strip()
+        
+        # Validation steps
+        if not clean_email:
+            print(f"Input: '{email_text}' -> Valid email: False (Empty)")
+            return
+
+        has_no_spaces = " " not in clean_email
+        one_at_symbol = clean_email.count('@') == 1
+        
+        is_valid = False
+        domain_part = ""
+
+        if has_no_spaces and one_at_symbol:
+            at_index = clean_email.find('@')
+            domain_part = clean_email[at_index + 1:]
+            
+            # Check for dot in domain part
+            if '.' in domain_part and len(domain_part) > 1:
+                is_valid = True
+        
+        print(f"Input: '{email_text}'")
+        print(f"Valid email: {is_valid}")
+        if is_valid:
+            print(f"Domain: {domain_part}")
+        else:
+            print("Error: Invalid format")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    validate_email("user@example.com")      # Normal
+    validate_email("ADMIN@Sub.Domain.Co")   # Edge
+    validate_email("user @ bad.com")        # Error
+
+
+    # --------------------------------------------------
+    # Problem 3: Palindrome checker
+    # Description: Checks if a phrase is a palindrome ignoring case and spaces.
+    #
+    # Inputs:
+    # - phrase (string)
+    #
+    # Outputs:
+    # - Is palindrome: True/False
+    #
+    # Validation:
+    # - Not empty.
+    # - Minimum length of 3 alphanumeric chars.
+    #
+    # Test cases:
+    # 1) Normal: "Anita lava la tina" -> True
+    # 2) Edge case: "A man a plan a canal Panama" -> True
+    # 3) Error: "Hi" -> Error (too short)
+    # --------------------------------------------------
+    print("\n--- Problem 3: Palindrome checker ---")
+
+    def check_palindrome(phrase):
+        # Normalization
+        clean_phrase = phrase.strip()
+        if not clean_phrase:
+            print("Error: empty input")
+            return
+
+        # Remove spaces and convert to lower
+        normalized = clean_phrase.replace(" ", "").lower()
+
+        # Validation: Min length
+        if len(normalized) < 3:
+            print(f"Input: '{phrase}'")
+            print("Error: Text too short for palindrome check")
+            print("-" * 20)
+            return
+
+        # Logic: Compare string with its reverse
+        is_palindrome = normalized == normalized[::-1]
+
+        print(f"Input: '{phrase}'")
+        print(f"Normalized: {normalized}")
+        print(f"Is palindrome: {str(is_palindrome).lower()}")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    check_palindrome("Anita lava la tina")          # Normal
+    check_palindrome("A man a plan a canal Panama") # Edge
+    check_palindrome("Hi")                          # Error/Short
+
+
+    # --------------------------------------------------
+    # Problem 4: Sentence word statistics
+    # Description: Analyzes a sentence to find first, last, shortest, and longest words.
+    #
+    # Inputs:
+    # - sentence (string)
+    #
+    # Outputs:
+    # - Word count, First, Last, Shortest, Longest words.
+    #
+    # Validation:
+    # - Not empty after strip.
+    #
+    # Test cases:
+    # 1) Normal: "Python is great language"
+    # 2) Edge case: "  Simple   "
+    # 3) Error: "   "
+    # --------------------------------------------------
+    print("\n--- Problem 4: Sentence word statistics ---")
+
+    def analyze_sentence(sentence):
+        clean_sentence = sentence.strip()
+        
+        # Validation
+        if not clean_sentence:
+            print(f"Input: '{sentence}'")
+            print("Error: invalid input (empty)")
+            print("-" * 20)
+            return
+
+        words = clean_sentence.split()
+        
+        # Statistics
+        word_count = len(words)
+        first_word = words[0]
+        last_word = words[-1]
+        
+        # Finding min and max by length
+        shortest_word = min(words, key=len)
+        longest_word = max(words, key=len)
+
+        print(f"Input: '{sentence}'")
+        print(f"Word count: {word_count}")
+        print(f"First word: {first_word}")
+        print(f"Last word: {last_word}")
+        print(f"Shortest word: {shortest_word}")
+        print(f"Longest word: {longest_word}")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    analyze_sentence("Python is a powerful language") # Normal
+    analyze_sentence("  Vision   ")                 # Edge (Single word with spaces)
+    analyze_sentence("   ")                           # Error
+
+
+    # --------------------------------------------------
+    # Problem 5: Password strength classifier
+    # Description: Classifies password as weak, medium, or strong based on
+    # length, case, digits, and symbols.
+    #
+    # Inputs:
+    # - password_input (string)
+    #
+    # Outputs:
+    # - Password strength: weak/medium/strong
+    #
+    # Validation:
+    # - Not empty.
+    #
+    # Test cases:
+    # 1) Normal: "Pass1234!" -> Strong
+    # 2) Edge case: "pass1234" -> Medium
+    # 3) Error: "123" -> Weak (or too short)
+    # --------------------------------------------------
+    print("\n--- Problem 5: Password strength classifier ---")
+
+    def check_password_strength(password_input):
+        if not password_input:
+            print("Error: empty password")
+            return
+
+        length = len(password_input)
+        has_upper = False
+        has_lower = False
+        has_digit = False
+        has_special = False
+
+        # Character analysis
+        for char in password_input:
+            if char.isupper():
+                has_upper = True
+            elif char.islower():
+                has_lower = True
+            elif char.isdigit():
+                has_digit = True
+            elif not char.isalnum(): # Symbols like !, @, #
+                has_special = True
+
+        strength = "weak"
+
+        # Logic Rules
+        if length >= 8 and has_upper and has_lower and has_digit and has_special:
+            strength = "strong"
+        elif length >= 8 and (has_upper or has_lower) and has_digit:
+            strength = "medium"
+        else:
+            strength = "weak"
+
+        print(f"Input: {password_input}")
+        print(f"Password strength: {strength}")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    check_password_strength("MySecurePass1!") # Normal (Strong)
+    check_password_strength("onlyletters")    # Edge (Weak/Medium depending on length logic, here weak as no digit)
+    check_password_strength("123")            # Error/Weak
+
+
+    # --------------------------------------------------
+    # Problem 6: Product label formatter
+    # Description: Creates a fixed-width (30 chars) label for a product and price.
+    # Truncates if too long, pads if too short.
+    #
+    # Inputs:
+    # - product_name (string)
+    # - price_value (string or number)
+    #
+    # Outputs:
+    # - Label: "<text>"
+    #
+    # Validation:
+    # - Name not empty.
+    # - Price must be valid number.
+    #
+    # Test cases:
+    # 1) Normal: "Soda", 15.5 -> Padded to 30
+    # 2) Edge case: "Super Mega Ultra Gaming Monitor 4K", 9999 -> Truncated to 30
+    # 3) Error: "", 10 -> Error
+    # --------------------------------------------------
+    print("\n--- Problem 6: Product label formatter ---")
+
+    def create_product_label(product_name, price_value):
+        clean_name = product_name.strip()
+        
+        # Validation
+        if not clean_name:
+            print("Error: Product name cannot be empty")
+            return
+        
+        try:
+            # Convert to float to validate, then string
+            price_float = float(price_value)
+            price_str = str(price_float)
+        except ValueError:
+            print("Error: Invalid price format")
+            return
+
+        # Create base string
+        base_label = f"Product: {clean_name} | Price: ${price_str}"
+        
+        final_label = ""
+        TARGET_LENGTH = 30
+
+        if len(base_label) > TARGET_LENGTH:
+            # Slice/Truncate
+            final_label = base_label[:TARGET_LENGTH]
+        else:
+            # Fill with spaces (padding)
+            # ljust adds spaces to the right until length is reached
+            final_label = base_label.ljust(TARGET_LENGTH)
+
+        print(f"Input: '{product_name}', {price_value}")
+        print(f"Label: '{final_label}'")
+        print(f"Length: {len(final_label)}")
+        print("-" * 20)
+
+    # Execution of Test Cases
+    create_product_label("Wireless Mouse", 25.99)               # Normal
+    create_product_label("Super Extended Edition Gaming Laptop", 2500.00) # Edge (Truncate)
+    create_product_label("", 10)                                # Error
+
+if __name__ == "__main__":
+    main()
